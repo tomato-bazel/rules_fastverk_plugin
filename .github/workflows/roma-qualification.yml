@@ -15,7 +15,7 @@ concurrency:
 
 env:
   ARTIFACTS: |
-    examples/qualification/qualification-image.digest
+    examples/qualification/qualification-image.json.sha256
     examples/qualification/qualification-image_index.json
     examples/qualification/qualification-image_layer.tar
   TOMATO_REGISTRY: https://registry.tbzl.dev
