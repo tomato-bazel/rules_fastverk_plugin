@@ -72,11 +72,7 @@ jobs:
           registries: |
             ${{ env.TOMATO_REGISTRY }}
             ${{ env.BAZEL_REGISTRY }}
-          build-args: |
-            //examples/qualification:qualification-server
-            //examples/qualification:qualification-image.digest
-            //examples/qualification:qualification-image_index.json
-            //examples/qualification:qualification-image_layer.tar
+          build-args: //examples/qualification:fixture_products
           test-args: |
             //examples/qualification:qualification_test
       - name: Start the generated plugin fixture
@@ -162,7 +158,7 @@ jobs:
           bazel --nosystem_rc --nohome_rc --output_user_root="$scratch" build \
             --registry="$TOMATO_REGISTRY" --registry="$BAZEL_REGISTRY" \
             --remote_cache= --remote_executor= --jobs=4 \
-            //examples/qualification:qualification-server //examples/qualification:qualification-image.digest //examples/qualification:qualification-image_index.json //examples/qualification:qualification-image_layer.tar
+            //examples/qualification:fixture_products
       - name: Test with Bazel
         if: ${{ !cancelled() && steps.build.outcome != 'skipped' && env.BAZEL_OUTPUT_ROOT != '' }}
         id: qualification

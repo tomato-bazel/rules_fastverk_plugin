@@ -7,3 +7,13 @@ fastverk_plugin(
     panels = ":panels.json",
     proto_data = [":fixture.proto"],
 )
+
+filegroup(
+    name = "fixture_products",
+    srcs = [
+        ":qualification-image.digest",
+        ":qualification-image_index.json",
+        ":qualification-image_layer.tar",
+        ":qualification-server",
+    ],
+)
