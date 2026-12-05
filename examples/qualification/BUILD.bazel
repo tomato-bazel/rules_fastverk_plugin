@@ -1,0 +1,19 @@
+load("//plugin:defs.bzl", "fastverk_plugin")
+
+fastverk_plugin(
+    name = "qualification",
+    deps = [],
+    image_repository = "example.invalid/roma/qualification",
+    panels = ":panels.json",
+    proto_data = [":fixture.proto"],
+)
+
+filegroup(
+    name = "fixture_products",
+    srcs = [
+        ":qualification-image.digest",
+        ":qualification-image_index.json",
+        ":qualification-image_layer.tar",
+        ":qualification-server",
+    ],
+)
