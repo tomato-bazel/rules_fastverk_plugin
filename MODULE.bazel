@@ -52,3 +52,6 @@ use_repo(
     "rules_fastverk_plugin_distroless_cc_linux_amd64",
     "rules_fastverk_plugin_distroless_cc_linux_arm64_v8",
 )
+
+# README.md and docs/ are generated.
+bazel_dep(name = "rules_readme", version = "0.0.5", dev_dependency = True)

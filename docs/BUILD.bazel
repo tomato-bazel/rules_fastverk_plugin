@@ -1,0 +1,24 @@
+load("@rules_readme//readme:module.bzl", "module_readme")
+
+# The README is generated: edit README.md.tmpl, then bazel run //docs:module_readme.write.
+module_readme(
+    name = "module_readme",
+    setup = """
+# MODULE.bazel
+
+# services/<name>/BUILD.bazel
+load("@rules_fastverk_plugin//plugin:defs.bzl", "fastverk_plugin")
+load("@crates//:defs.bzl", "all_crate_deps")
+
+fastverk_plugin(
+    name = "spec",
+    deps = all_crate_deps(normal = True),   # must include the fastverk-plugin-server cargo dep
+    build_deps = all_crate_deps(build = True),
+    proto_data = ["//proto/spec/v1:spec.proto"],
+    panels = "//services/spec/ui:panels",
+    exposed_ports = ["8080/tcp"],
+    image_repository = "ghcr.io/fastverk/spec-server",   # required
+)
+""",
+    template = "README.md.tmpl",
+)
