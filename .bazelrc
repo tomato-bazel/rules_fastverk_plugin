@@ -1,7 +1,12 @@
 common --enable_bzlmod
 
 # fastverk's private bazel-registry first (rules_oci pins, etc.), then the BCR.
-common --registry=https://raw.githubusercontent.com/fastverk/bazel-registry/main/
+common --registry=https://registry.tbzl.dev/
 common --registry=https://bcr.bazel.build/
 
 try-import %workspace%/.bazelrc.user
+
+# Docs need protoc. Take the released binary instead of compiling it for minutes.
+build --@@protobuf+//bazel/toolchains:prefer_prebuilt_protoc=true
+
+test --test_output=errors

@@ -1,3 +1,4 @@
+<!-- Generated from //docs:README.md.tmpl. Edit that file, then: bazel run //docs:module_readme.write -->
 # rules_fastverk_plugin
 
 The portable Bazel macro for building a **fastverk console plugin** backend.
@@ -22,9 +23,19 @@ The fix: the macro takes the caller's crate deps as **arguments** (`deps` /
 
 ## Usage
 
-```python
-# MODULE.bazel
+Add the registry to `.bazelrc`. Bazel asks registries in order, so keep it first:
+
+```
+common --registry=https://registry.tbzl.dev/
+common --registry=https://bcr.bazel.build/
+```
+
+Then in `MODULE.bazel`:
+
+```starlark
 bazel_dep(name = "rules_fastverk_plugin", version = "0.0.1")
+
+# MODULE.bazel
 
 # services/<name>/BUILD.bazel
 load("@rules_fastverk_plugin//plugin:defs.bzl", "fastverk_plugin")

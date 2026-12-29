@@ -2,10 +2,10 @@ load("//plugin:defs.bzl", "fastverk_plugin")
 
 fastverk_plugin(
     name = "qualification",
-    deps = [],
     image_repository = "example.invalid/roma/qualification",
     panels = ":panels.json",
     proto_data = [":fixture.proto"],
+    deps = [],
 )
 
 filegroup(
